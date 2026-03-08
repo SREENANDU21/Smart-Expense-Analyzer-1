@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Expense Analyzer</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dark-theme">
+    <div class="background-effects">
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+        <div class="glow glow-3"></div>
+    </div>
+
+    <nav class="navbar glass-panel">
+        <div class="nav-content">
+            <div class="logo">
+                <i class="fa-solid fa-chart-pie"></i>
+                <h1>Smart Expense Analyzer</h1>
+            </div>
+            <div class="nav-actions">
+                <button id="themeToggle" class="icon-btn" title="Toggle Theme">
+                    <i class="fa-solid fa-sun"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Smart Alerts Section -->
+        <section id="alertsContainer" class="alerts-section" style="display: none;">
+            <!-- Alerts injected by JS -->
+        </section>
+
+        <!-- Dashboard Widgets -->
+        <section class="dashboard-widgets">
+            <div class="widget glass-panel">
+                <div class="widget-icon primary-gradient">
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+                <div class="widget-info">
+                    <p class="label">Total Spent This Month</p>
+                    <h2 id="totalMonthly">₹0</h2>
+                </div>
+            </div>
+            <div class="widget glass-panel">
+                <div class="widget-icon warning-gradient">
+                    <i class="fa-solid fa-fire"></i>
+                </div>
+                <div class="widget-info">
+                    <p class="label">Highest Category</p>
+                    <h2 id="highestCategory">None</h2>
+                </div>
+            </div>
+            <div class="widget glass-panel">
+                <div class="widget-icon success-gradient">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+                <div class="widget-info">
+                    <p class="label">AI Predicted Next Month</p>
+                    <h2 id="predictedExpense">₹0</h2>
+                </div>
+            </div>
+        </section>
+
+        <div class="main-grid">
+            <!-- Expense Entry Form -->
+            <section class="entry-section glass-panel">
+                <div class="section-header">
+                    <h2><i class="fa-solid fa-plus-circle"></i> Add New Expense</h2>
+                    <span class="badge ai-badge"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Assisted</span>
+                </div>
+                <form id="expenseForm">
+                    <div class="form-group">
+                        <label for="date">Date</label>
+                        <input type="date" id="date" name="date" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="amount">Amount (₹)</label>
+                        <input type="number" id="amount" name="amount" step="0.01" placeholder="e.g. 500" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <input type="text" id="description" name="description" placeholder="e.g. Diesel for van, Office rent..." required autocomplete="off">
+                        <div class="ai-typing-indicator" id="aiIndicator" style="display: none;">
+                            <span class="dot"></span><span class="dot"></span><span class="dot"></span> AI categorizing...
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" name="category" required>
+                            <option value="">Select Category...</option>
+                            <option value="Fuel">Fuel</option>
+                            <option value="Salary">Salary</option>
+                            <option value="Maintenance">Maintenance</option>
+                            <option value="Rent">Rent</option>
+                            <option value="Utilities">Utilities</option>
+                            <option value="Miscellaneous">Miscellaneous</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-primary" id="submitBtn">
+                        <span>Save Expense</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    <div id="formMessage" class="form-message"></div>
+                </form>
+            </section>
+
+            <!-- Charts Section -->
+            <section class="charts-section">
+                <div class="chart-container glass-panel">
+                    <h3>Monthly Trend</h3>
+                    <div class="canvas-wrapper">
+                        <canvas id="trendChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-container glass-panel">
+                    <h3>Category Breakdown</h3>
+                    <div class="canvas-wrapper" style="max-width: 300px; margin: 0 auto;">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Recent Expenses History -->
+        <section class="history-section glass-panel">
+            <div class="section-header">
+                <h2><i class="fa-solid fa-clock-rotate-left"></i> Recent Expenses</h2>
+            </div>
+            <div class="table-responsive">
+                <table id="expensesTable">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Category</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody id="expensesList">
+                        <!-- Rows injected by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
